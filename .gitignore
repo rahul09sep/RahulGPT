@@ -1,0 +1,8 @@
+.env
+__pycache__/
+data/
+.copilot-azure/
+.venv/
+.wrangler/
+Stock Market analysis.csv
+1/.azure/

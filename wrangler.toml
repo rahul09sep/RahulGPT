@@ -1,0 +1,8 @@
+name = "little-term-a81a"
+main = "cloudflare/worker.js"
+compatibility_date = "2026-12-12"
+workers_dev = true
+preview_urls = false
+
+[vars]
+UPSTREAM_ORIGIN = "https://imagine-driving-shall-ambien.trycloudflare.com"
