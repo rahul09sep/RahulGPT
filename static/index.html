@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RahulGPT</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="auth-screen" id="auth-screen">
+      <section class="auth-card">
+        <div class="auth-brand">R</div>
+        <h1>Welcome to RahulGPT</h1>
+        <p class="auth-subtitle">Sign in to your private conversations, or create an account.</p>
+        <div class="auth-tabs" role="tablist" aria-label="Account options">
+          <button class="auth-tab active" id="login-tab" type="button" role="tab" aria-selected="true">Sign in</button>
+          <button class="auth-tab" id="register-tab" type="button" role="tab" aria-selected="false">Create account</button>
+        </div>
+        <form id="auth-form">
+          <label for="user-id">User ID</label>
+          <input id="user-id" name="user_id" autocomplete="username" maxlength="32" placeholder="Your user ID" required />
+          <p class="field-help" id="user-id-help">On sign up, leave blank to get a new ID.</p>
+          <div id="signup-fields" hidden>
+            <label for="name">Name</label>
+            <input id="name" name="name" autocomplete="name" maxlength="100" placeholder="Your name" />
+            <label for="email-id">Email address</label>
+            <input id="email-id" name="email_id" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" />
+          </div>
+          <div id="phone-field" hidden>
+            <label for="phone-number">Phone number <span class="optional">(contact only)</span></label>
+            <input id="phone-number" name="phone_number" type="tel" autocomplete="tel" placeholder="+14155550123" />
+            <p class="field-help">Use country code. This number is not verified and cannot recover your account.</p>
+          </div>
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" minlength="10" maxlength="128" placeholder="At least 10 characters" required />
+          <button class="auth-submit" id="auth-submit" type="submit">Sign in</button>
+          <p class="auth-error" id="auth-error" role="alert" hidden></p>
+        </form>
+        <p class="privacy-note">Your chats are saved in a private folder. User ID, name, phone, and email are written to this server’s Excel-compatible profile sheet. Phone numbers are unverified.</p>
+      </section>
+    </main>
+
+    <div class="app-shell" id="app-shell" hidden>
+      <aside class="sidebar">
+        <button class="brand" id="new-chat" type="button" aria-label="Start a new chat">
+          <span class="brand-mark">R</span>
+          <span>New chat</span>
+          <span class="new-icon">+</span>
+        </button>
+        <div class="sidebar-label">Conversations</div>
+        <nav class="conversation-list" id="conversation-list" aria-label="Conversations"></nav>
+        <div class="sidebar-footer">
+          <div class="status-dot"></div>
+          <span>Local Ollama + web search</span>
+        </div>
+      </aside>
+
+      <main class="chat-shell">
+        <header class="topbar">
+          <button class="mobile-menu" id="mobile-menu" type="button" aria-label="Open conversations">☰</button>
+          <span class="model-name">RahulGPT</span>
+          <div class="account-controls">
+            <span class="account-label" id="account-label"></span>
+            <button class="logout-button" id="edit-profile-button" type="button">Profile</button>
+            <button class="logout-button" id="logout-button" type="button">Sign out</button>
+          </div>
+        </header>
+
+        <section class="conversation" id="conversation" aria-live="polite"></section>
+
+        <div class="composer-wrap">
+          <form class="composer" id="chat-form">
+            <textarea id="message-input" rows="1" maxlength="8000" placeholder="Message RahulGPT" aria-label="Message"></textarea>
+            <button class="send-button" id="send-button" type="submit" aria-label="Send message">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M5 11l7-7 7 7" /></svg>
+            </button>
+          </form>
+          <p class="disclaimer">AI can make mistakes. Check important information.</p>
+        </div>
+      </main>
+
+      <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+    </div>
+    <dialog class="profile-dialog" id="profile-dialog">
+      <form id="profile-form">
+        <div class="profile-dialog-heading">
+          <h2>Your profile</h2>
+          <button class="dialog-close" id="profile-close" type="button" aria-label="Close profile">×</button>
+        </div>
+        <p class="field-help">Your phone number is saved as contact information and is not verified.</p>
+        <label for="profile-name">Name</label>
+        <input id="profile-name" name="name" autocomplete="name" maxlength="100" required />
+        <label for="profile-phone">Phone number</label>
+        <input id="profile-phone" name="phone_number" type="tel" autocomplete="tel" placeholder="+14155550123" required />
+        <label for="profile-email">Email address</label>
+        <input id="profile-email" name="email_id" type="email" autocomplete="email" maxlength="254" required />
+        <button class="auth-submit" id="profile-submit" type="submit">Save profile</button>
+        <p class="auth-error" id="profile-error" role="alert" hidden></p>
+      </form>
+    </dialog>
+    <script src="/app.js"></script>
+  </body>
+</html>
